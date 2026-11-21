@@ -1,5 +1,6 @@
+import { use } from "react";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 
@@ -16,16 +17,16 @@ export async function generateMetadata({
     title: t("title"),
     description: t("description"),
     alternates: {
-      canonical: `${BASE_URL}/${locale}`,
+      canonical: `${BASE_URL}/${locale}/kontakt`,
       languages: {
-        de: `${BASE_URL}/de`,
-        en: `${BASE_URL}/en`,
+        de: `${BASE_URL}/de/kontakt`,
+        en: `${BASE_URL}/en/kontakt`,
       },
     },
     openGraph: {
       title: t("title"),
       description: t("description"),
-      url: `${BASE_URL}/${locale}`,
+      url: `${BASE_URL}/${locale}/kontakt`,
       siteName: "Bewerberbrücke",
       locale: locale === "de" ? "de_DE" : "en_GB",
       alternateLocale: locale === "de" ? "en_GB" : "de_DE",
@@ -34,7 +35,14 @@ export async function generateMetadata({
   };
 }
 
-export default function Kontakt() {
+export default function Kontakt({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+
   const t = useTranslations("kontakt");
 
   const channels = t.raw("sidebar.channels") as Array<{

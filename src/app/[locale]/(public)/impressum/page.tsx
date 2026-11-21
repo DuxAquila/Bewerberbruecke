@@ -1,5 +1,6 @@
+import { use } from "react";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 
 export async function generateMetadata({
@@ -15,16 +16,16 @@ export async function generateMetadata({
     title: t("title"),
     description: t("description"),
     alternates: {
-      canonical: `${BASE_URL}/${locale}`,
+      canonical: `${BASE_URL}/${locale}/impressum`,
       languages: {
-        de: `${BASE_URL}/de`,
-        en: `${BASE_URL}/en`,
+        de: `${BASE_URL}/de/impressum`,
+        en: `${BASE_URL}/en/impressum`,
       },
     },
     openGraph: {
       title: t("title"),
       description: t("description"),
-      url: `${BASE_URL}/${locale}`,
+      url: `${BASE_URL}/${locale}/impressum`,
       siteName: "Bewerberbrücke",
       locale: locale === "de" ? "de_DE" : "en_GB",
       alternateLocale: locale === "de" ? "en_GB" : "de_DE",
@@ -33,7 +34,14 @@ export async function generateMetadata({
   };
 }
 
-export default function Impressum() {
+export default function Impressum({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+
   const t = useTranslations("impressum");
 
   const sections = t.raw("sections") as Array<{ title: string; lines: string[] }>;

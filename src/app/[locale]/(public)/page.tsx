@@ -1,6 +1,7 @@
-import Link from "next/link";
+import { use } from "react";
+import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { useTranslations } from "next-intl";
 
 export async function generateMetadata({
@@ -34,7 +35,14 @@ export async function generateMetadata({
   };
 }
 
-export default function Home() {
+export default function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+
   const t  = useTranslations("home");
   const tc = useTranslations("buttons");
 
@@ -56,6 +64,13 @@ export default function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
       {/* Hero */}
       <section className="section section--dark hero-root">
         <div className="hero-deco-gradient" />

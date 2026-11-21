@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth/options";
 import { prisma } from "@/lib/db/client";
@@ -135,7 +136,7 @@ export default async function DashboardPage() {
         <div className="admin-card">
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem" }}>
             <h3 style={{ fontSize: "0.9rem", fontWeight: 500, color: "var(--admin-text)" }}>Letzte Kontaktanfragen</h3>
-            <a href="/admin/inquiries" style={{ fontSize: "0.8rem", color: "var(--accent)", textDecoration: "none" }}>Alle ansehen →</a>
+            <Link href="/admin/inquiries" style={{ fontSize: "0.8rem", color: "var(--accent)", textDecoration: "none" }}>Alle ansehen →</Link>
           </div>
           {inquiries.length === 0 ? (
             <p className="admin-empty">Keine Anfragen vorhanden.</p>
@@ -169,7 +170,7 @@ export default async function DashboardPage() {
         <div className="admin-card">
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1rem" }}>
             <h3 style={{ fontSize: "0.9rem", fontWeight: 500, color: "var(--admin-text)" }}>Letzte Aktivitäten</h3>
-            <a href="/admin/log" style={{ fontSize: "0.8rem", color: "var(--accent)", textDecoration: "none" }}>Alle ansehen →</a>
+            <Link href="/admin/log" style={{ fontSize: "0.8rem", color: "var(--accent)", textDecoration: "none" }}>Alle ansehen →</Link>
           </div>
           {activity.length === 0 ? (
             <p className="admin-empty">Noch keine Aktivitäten.</p>
@@ -184,7 +185,7 @@ export default async function DashboardPage() {
                     <div style={{ fontSize: "0.82rem", color: "var(--admin-text-muted)", lineHeight: 1.4, marginBottom: "0.3rem" }}>
                       <span style={{ fontWeight: 500, color: "var(--admin-text)" }}>{log.userName}</span>
                       {" "}{ACTION_LABEL[log.action] ?? log.action}
-                      {log.label && <span style={{ color: "var(--admin-text-faint)", fontStyle: "italic" }}> „{log.label}"</span>}
+                      {log.label && <span style={{ color: "var(--admin-text-faint)", fontStyle: "italic" }}> „{log.label}&ldquo;</span>}
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                       <span className={`admin-badge ${CATEGORY_CLASS[log.category] ?? "admin-badge-muted"}`}>
@@ -210,7 +211,7 @@ export default async function DashboardPage() {
             { href: "/admin/gallery/new",   icon: "◈", color: "var(--admin-warning)", bg: "var(--admin-warning-bg)", label: "Referenz hinzufügen",   sub: "Neue Fallstudie eintragen" },
             { href: "/admin/blog/new",      icon: "◇", color: "var(--accent)",        bg: "var(--admin-accent-bg)",  label: "Blogartikel schreiben", sub: "Neuen Beitrag erstellen" },
           ].map((q) => (
-            <a key={q.href} href={q.href} style={{ display: "flex", alignItems: "center", gap: "0.75rem", padding: "0.875rem 1rem", background: "var(--admin-surface-2)", border: "1px solid var(--admin-border-soft)", borderRadius: "var(--radius-md)", textDecoration: "none", transition: "border-color 0.15s" }}>
+            <Link key={q.href} href={q.href} style={{ display: "flex", alignItems: "center", gap: "0.75rem", padding: "0.875rem 1rem", background: "var(--admin-surface-2)", border: "1px solid var(--admin-border-soft)", borderRadius: "var(--radius-md)", textDecoration: "none", transition: "border-color 0.15s" }}>
               <span style={{ width: 36, height: 36, borderRadius: "var(--radius-md)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.1rem", flexShrink: 0, background: q.bg, color: q.color }}>
                 {q.icon}
               </span>
@@ -218,7 +219,7 @@ export default async function DashboardPage() {
                 <div style={{ fontSize: "0.85rem", fontWeight: 500, color: "var(--admin-text)", marginBottom: "0.15rem" }}>{q.label}</div>
                 <div style={{ fontSize: "0.75rem", color: "var(--admin-text-faint)" }}>{q.sub}</div>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </div>

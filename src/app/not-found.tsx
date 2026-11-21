@@ -1,3 +1,4 @@
+import Link from "next/link";
 export default function RootNotFound() {
   return (
     <html lang="de">
@@ -8,9 +9,9 @@ export default function RootNotFound() {
           <p style={{ color: "#9c9189", marginBottom: "2rem" }}>
             Die gesuchte Seite existiert nicht.
           </p>
-          <a href="/de" style={{ background: "#c8a96e", color: "#1a1714", padding: "0.85rem 2rem", borderRadius: "4px", textDecoration: "none", fontWeight: 600 }}>
+          <Link href="/de" style={{ background: "#c8a96e", color: "#1a1714", padding: "0.85rem 2rem", borderRadius: "4px", textDecoration: "none", fontWeight: 600 }}>
             Zur Startseite
-          </a>
+          </Link>
         </div>
       </body>
     </html>

@@ -1,6 +1,7 @@
-import Link from "next/link";
+import { use } from "react";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 
 export async function generateMetadata({
@@ -16,16 +17,16 @@ export async function generateMetadata({
     title: t("title"),
     description: t("description"),
     alternates: {
-      canonical: `${BASE_URL}/${locale}`,
+      canonical: `${BASE_URL}/${locale}/referenzen`,
       languages: {
-        de: `${BASE_URL}/de`,
-        en: `${BASE_URL}/en`,
+        de: `${BASE_URL}/de/referenzen`,
+        en: `${BASE_URL}/en/referenzen`,
       },
     },
     openGraph: {
       title: t("title"),
       description: t("description"),
-      url: `${BASE_URL}/${locale}`,
+      url: `${BASE_URL}/${locale}/referenzen`,
       siteName: "Bewerberbrücke",
       locale: locale === "de" ? "de_DE" : "en_GB",
       alternateLocale: locale === "de" ? "en_GB" : "de_DE",
@@ -47,7 +48,14 @@ type Case = {
   videoUrl: string;
 };
 
-export default function Referenzen() {
+export default function Referenzen({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = use(params);
+  setRequestLocale(locale);
+
   const t  = useTranslations("referenzen");
   const tc = useTranslations("buttons");
   const cases  = t.raw("cases")  as Case[];

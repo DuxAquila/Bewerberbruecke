@@ -2,7 +2,22 @@
 
 import { useSession } from "next-auth/react";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
+
+const DISMISS_KEY = "2fa_remind_dismissed";
+const DISMISS_EVENT = "2fa-remind-dismissed";
+
+function subscribeDismissed(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(DISMISS_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(DISMISS_EVENT, callback);
+  };
+}
+
+const getDismissed       = () => localStorage.getItem(DISMISS_KEY) === "true";
+const getDismissedServer = () => true; // SSR: Banner nie rendern
 
 interface AdminTopbarProps {
   title: string;
@@ -11,16 +26,8 @@ interface AdminTopbarProps {
 export default function AdminTopbar({ title }: AdminTopbarProps) {
   const { data: session } = useSession();
   const user = session?.user;
-  const [bannerVisible, setBannerVisible] = useState(false);
-
-  useEffect(() => {
-    if (
-      user?.twoFactorEnabled === false &&
-      localStorage.getItem("2fa_remind_dismissed") !== "true"
-    ) {
-      setBannerVisible(true);
-    }
-  }, [user]);
+  const dismissed = useSyncExternalStore(subscribeDismissed, getDismissed, getDismissedServer);
+  const bannerVisible = user?.twoFactorEnabled === false && !dismissed;
 
   return (
     <>
@@ -36,8 +43,8 @@ export default function AdminTopbar({ title }: AdminTopbarProps) {
             <button
               style={{ background: "none", border: "none", cursor: "pointer", fontSize: "0.8rem", color: "var(--admin-text-faint)", fontFamily: "var(--font-sans)" }}
               onClick={() => {
-                localStorage.setItem("2fa_remind_dismissed", "true");
-                setBannerVisible(false);
+                localStorage.setItem(DISMISS_KEY, "true");
+                window.dispatchEvent(new Event(DISMISS_EVENT));
               }}
             >
               Später
